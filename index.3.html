@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>קופה משפחתית</title>
+<meta name="claude:search" content="מערכת לניהול קופה משפחתית: מעקב תשלומים חודשיים, הוראות קבע, הוצאות ויתרה. אפשר לטעון דף עו״ש מאקסל ולקבל התראות על סיום הוראות קבע.">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1f2a2e;--mut:#667378;--line:#dfddd5;--acc:#4338ca;--ok:#d8efdc;--part:#fbeac2;--bad:#f8dcd6}
+@media (prefers-color-scheme:dark){:root{--bg:#14191b;--card:#1d2427;--ink:#e8ecea;--mut:#9aa8ab;--line:#323c40;--acc:#a5b4fc;--ok:#1f4a2e;--part:#574716;--bad:#5a2a23}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Arial,sans-serif}
+main{max-width:1000px;margin:auto;padding:16px}
+h1{margin:4px 0;font-size:26px}h2{font-size:18px;margin:0 0 10px}
+.mut{color:var(--mut);font-size:13px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+button,input,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;max-width:100%}
+button,a.btn{cursor:pointer}button.on,button.main{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+a.btn{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:inherit;text-decoration:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px}
+.stats .card{margin:0}.big{font-size:28px;font-weight:700}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:right;white-space:nowrap}
+td.ok{background:var(--ok)}td.exp{background:var(--exp)}td.part{background:var(--part)}td.bad{background:var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin:6px 0}
+label{display:flex;flex-direction:column;font-size:12px;color:var(--mut);gap:2px}label input,label select{color:var(--ink);font-size:15px}
+.alert{background:var(--part);border-radius:8px;padding:8px 10px;margin:6px 0}
+pre{direction:ltr;text-align:left;background:var(--bg);padding:10px;border-radius:8px;overflow:auto;max-height:240px;font-size:12px}
+body{background:linear-gradient(180deg,var(--tint),var(--bg) 420px) no-repeat var(--bg)}
+:root{--tint:#e6e9ff;--exp:#cfe6fb}
+@media (prefers-color-scheme:dark){:root{--tint:#232748;--exp:#1c3d5c}}
+header{background:linear-gradient(120deg,#4338ca,#7c3aed 50%,#0d9488);color:#fff;border-radius:20px;padding:22px 24px;box-shadow:0 10px 30px #4338ca40}
+header h1{font-size:32px}header .mut{color:#fff;display:inline-block;background:#ffffff2e;border-radius:99px;padding:2px 12px}
+nav button{border-radius:99px;padding:8px 16px;border:2px solid var(--c);font-weight:600}
+nav button.on{background:var(--c);border-color:var(--c);color:#fff}
+nav button:nth-child(1){--c:#4f46e5}nav button:nth-child(2){--c:#0d9488}nav button:nth-child(3){--c:#9333ea}nav button:nth-child(4){--c:#e11d48}nav button:nth-child(5){--c:#d97706}nav button:nth-child(6){--c:#0284c7}
+button.main{background:linear-gradient(120deg,#4f46e5,#7c3aed);border:0;color:#fff;font-weight:600}
+.card{border-radius:18px;box-shadow:0 4px 16px #1f2a5e14;border-top:5px solid #7c3aed}
+.card h2{color:var(--acc)}
+.stats .card{border:0;color:#fff;padding:18px}.stats .mut{color:#fff;font-size:14px}.stats .big{font-size:34px}
+.stats .card:nth-child(1){background:linear-gradient(135deg,#047857,#0f766e)}
+.stats .card:nth-child(2){background:linear-gradient(135deg,#be123c,#c2410c)}
+.stats .card:nth-child(3){background:linear-gradient(135deg,#1d4ed8,#6d28d9)}
+.bar{height:14px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#10b981,#06b6d4)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.chip{border-radius:99px;padding:3px 12px;background:var(--part)}.chip.ok{background:var(--ok)}
+.who{display:inline-flex;align-items:center;gap:8px}.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;flex:none}
+thead th{background:var(--tint)}tbody tr:hover{background:var(--tint)}
+td button{min-width:48px;background:transparent;border:0;font-weight:700}
+.alert{border-inline-start:5px solid #f59e0b}
+</style>
+</head>
+<body>
+<script>(()=>{const D={"fund/main/members": {"m01": {"name": "אבא ואמא", "monthly": 70, "method": "none", "start": "2026-09", "months": null, "note": "טרם פתחו הוראת קבע", "order": 1}, "m02": {"name": "שמוליק אירום", "monthly": 70, "method": "so", "start": "2026-09", "months": 24, "note": "", "order": 2}, "m03": {"name": "מוטי אירום", "monthly": 70, "method": "so", "start": "2026-09", "months": 15, "note": "", "order": 3}, "m04": {"name": "קסטלניץ נפתלי", "monthly": 70, "method": "unknown", "start": "2026-09", "months": null, "note": "", "order": 4}, "m05": {"name": "שלוימי אירום", "monthly": 70, "method": "so", "start": "2026-09", "months": 48, "note": "", "order": 5}, "m06": {"name": "חיים זיידע", "monthly": 70, "method": "unlimited", "start": "2026-09", "months": null, "note": "", "order": 6}, "m07": {"name": "לוריא שרוליק", "monthly": 70, "method": "so", "start": "2026-09", "months": 100, "note": "", "order": 7}, "m08": {"name": "לוריא פיני", "monthly": 70, "method": "unknown", "start": "2026-09", "months": null, "note": "", "order": 8}, "m09": {"name": "ישראל מאיר אירום", "monthly": 70, "method": "unknown", "start": "2026-09", "months": null, "note": "", "order": 9}, "m10": {"name": "רוזנגרטן שלומי", "monthly": 70, "method": "unknown", "start": "2026-09", "months": null, "note": "", "order": 10}, "m11": {"name": "אברימי אירום", "monthly": 70, "method": "unknown", "start": "2026-09", "months": null, "note": "", "order": 11}, "m12": {"name": "יוסי אירום", "monthly": 70, "method": "unknown", "start": "2026-09", "months": null, "note": "", "order": 12}}, "fund/main/payments": {"o02-09": {"member": "m02", "month": "2026-09", "date": "", "amount": 70, "source": "opening"}, "o02-10": {"member": "m02", "month": "2026-10", "date": "", "amount": 70, "source": "opening"}, "o02-11": {"member": "m02", "month": "2026-11", "date": "", "amount": 70, "source": "opening"}, "o03-09": {"member": "m03", "month": "2026-09", "date": "", "amount": 70, "source": "opening"}, "o03-10": {"member": "m03", "month": "2026-10", "date": "", "amount": 70, "source": "opening"}, "o03-11": {"member": "m03", "month": "2026-11", "date": "", "amount": 70, "source": "opening"}, "o04-09": {"member": "m04", "month": "2026-09", "date": "", "amount": 70, "source": "opening"}, "o04-10": {"member": "m04", "month": "2026-10", "date": "", "amount": 70, "source": "opening"}, "o04-11": {"member": "m04", "month": "2026-11", "date": "", "amount": 70, "source": "opening"}, "o05-09": {"member": "m05", "month": "2026-09", "date": "", "amount": 70, "source": "opening"}, "o05-10": {"member": "m05", "month": "2026-10", "date": "", "amount": 70, "source": "opening"}, "o05-11": {"member": "m05", "month": "2026-11", "date": "", "amount": 70, "source": "opening"}, "o06-09": {"member": "m06", "month": "2026-09", "date": "", "amount": 70, "source": "opening"}, "o06-10": {"member": "m06", "month": "2026-10", "date": "", "amount": 70, "source": "opening"}, "o06-11": {"member": "m06", "month": "2026-11", "date": "", "amount": 70, "source": "opening"}, "o07-09": {"member": "m07", "month": "2026-09", "date": "", "amount": 70, "source": "opening"}, "o07-10": {"member": "m07", "month": "2026-10", "date": "", "amount": 70, "source": "opening"}, "o07-11": {"member": "m07", "month": "2026-11", "date": "", "amount": 70, "source": "opening"}, "o08-09": {"member": "m08", "month": "2026-09", "date": "", "amount": 70, "source": "opening"}, "o08-10": {"member": "m08", "month": "2026-10", "date": "", "amount": 70, "source": "opening"}, "o08-11": {"member": "m08", "month": "2026-11", "date": "", "amount": 70, "source": "opening"}, "o09-09": {"member": "m09", "month": "2026-09", "date": "", "amount": 70, "source": "opening"}, "o09-10": {"member": "m09", "month": "2026-10", "date": "", "amount": 70, "source": "opening"}, "o09-11": {"member": "m09", "month": "2026-11", "date": "", "amount": 70, "source": "opening"}, "o10-09": {"member": "m10", "month": "2026-09", "date": "", "amount": 70, "source": "opening"}, "o10-10": {"member": "m10", "month": "2026-10", "date": "", "amount": 70, "source": "opening"}, "o10-11": {"member": "m10", "month": "2026-11", "date": "", "amount": 70, "source": "opening"}, "o11-09": {"member": "m11", "month": "2026-09", "date": "", "amount": 70, "source": "opening"}, "o11-10": {"member": "m11", "month": "2026-10", "date": "", "amount": 70, "source": "opening"}, "o11-11": {"member": "m11", "month": "2026-11", "date": "", "amount": 70, "source": "opening"}, "o12-09": {"member": "m12", "month": "2026-09", "date": "", "amount": 70, "source": "opening"}, "o12-10": {"member": "m12", "month": "2026-10", "date": "", "amount": 70, "source": "opening"}, "o12-11": {"member": "m12", "month": "2026-11", "date": "", "amount": 70, "source": "opening"}}, "fund/main/expenses": {"e1": {"amount": 300, "date": "2026-11-09", "reason": "מתנה ללידה יוסי ושרי"}, "e2": {"amount": 300, "date": "2026-12-09", "reason": "מתנה ללידה שרי ושרוליק"}, "e3": {"amount": 550, "date": "2026-12-09", "reason": "אולם חנוכה פ\"ז"}, "e4": {"amount": 50, "date": "2026-12-09", "reason": "שתיה חנוכה פ\"ז"}}, "fund/main/events": {"ev1": {"amount": 2000, "date": "2027-01-14", "type": "שבע ברכות", "who": "דסי רוזנגרטן"}}, "fund/main/rates": {"birth": {"amount": 300, "name": "לידה", "order": 1, "perYear": 3}, "engagement": {"amount": 650, "name": "מתנה לאירוסין", "order": 2, "perYear": 2}, "barmitzva": {"amount": 450, "name": "בר מצווה", "order": 3, "perYear": 2}, "batmitzva": {"amount": 300, "name": "בת מצווה", "order": 4, "perYear": 1}, "shevabrachot": {"amount": 2000, "name": "שבע ברכות", "order": 5, "perYear": 2}, "parents": {"amount": 600, "name": "מתנה להורים", "order": 6, "perYear": 1}}};
+const snap=p=>({docs:Object.entries(D[p]||{}).map(([id,d])=>({id,data:()=>d}))});
+const db={collection:p=>({onSnapshot:f=>setTimeout(()=>f(snap(p)))})};
+window.claude={use:async n=>n==='db'?db:n==='user'?{isOwner:async()=>false}:null}})()</script><main>
+<header><h1>💰 קופה משפחתית</h1>
+<div class="mut" id="who">טוען נתונים…</div></header>
+<nav id="nav"></nav>
+<div id="msg" role="status"></div>
+<div id="view"></div>
+</main>
+<script>
+const S={rates:[],events:[],members:[],payments:[],expenses:[],contacts:{},settings:{startMonth:'2026-09'},owner:false,tab:'home',sel:null,imp:null};
+let db=null,dl=null;
+const $=id=>document.getElementById(id);
+function h(tag,props,...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(props||{})){if(k.startsWith('on'))e[k]=v;else if(v!==false&&v!=null)k in e?e[k]=v:e.setAttribute(k,v)}e.append(...kids.flat().filter(x=>x!=null&&x!==false));return e}
+const money=n=>(Math.round(n*100)/100).toLocaleString('he-IL')+' ₪';
+const sum=a=>a.reduce((t,x)=>t+(+x.amount||0),0);
+const pad=n=>String(n).padStart(2,'0');
+const SNAP='2026-12-17';const today=()=>SNAP;
+const mi=m=>{const[y,mm]=m.split('-').map(Number);return y*12+mm-1};
+const im=i=>Math.floor(i/12)+'-'+pad(i%12+1);
+const mlabel=m=>m.slice(5)+'/'+m.slice(0,4);
+const dlabel=d=>d.split('-').reverse().join('/');
+const nowI=()=>mi(today().slice(0,7));
+const endI=m=>m.method==='so'&&m.months&&m.start?mi(m.start)+m.months-1:null;
+const memberName=id=>(S.members.find(m=>m.id===id)||{}).name||'לא ידוע';
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const col=n=>db.collection('fund/main/'+n);
+const contacts=()=>db.collection('private/main/contacts');
+function say(t){$('msg').replaceChildren(t?h('div',{className:'alert'},t):'')}
+async function save(fn){try{await fn();say('');return true}catch(e){say('השמירה נכשלה. נסו שוב. ('+(e.code||e.message)+')');return false}}
+function delBtn(fn){const b=h('button',{onclick:()=>{if(b.dataset.s){save(fn)}else{b.dataset.s=1;b.textContent='לאשר מחיקה?'}}},'מחק');return b}
+function field(label,el){return h('label',{},label,el)}
+const input=(type,value,extra)=>h('input',Object.assign({type,value:value??''},extra));
+const select=(opts,val,extra)=>{const s=h('select',extra||{},opts.map(([v,t])=>h('option',{value:v},t)));s.value=val;return s};
+const table=(head,rows)=>h('div',{className:'scroll'},h('table',{},h('thead',{},h('tr',{},head.map(x=>h('th',{},x)))),h('tbody',{},rows)));
+const card=(title,...k)=>h('section',{className:'card'},title?h('h2',{},title):null,...k);
+
+const COLORS=['#4f46e5','#0f766e','#9333ea','#be123c','#b45309','#0369a1','#15803d','#c026d3'];
+const who=m=>h('span',{className:'who'},h('span',{className:'av',style:'background:'+COLORS[(m.order||0)%COLORS.length],'aria-hidden':'true'},m.name.charAt(0)),m.name);
+/* expected payments are computed, not stored: any real record for that month replaces them */
+const CHARGE_DAY=11;
+const auto=m=>['so','unlimited','unknown'].includes(m.method);
+function expected(){const out=[],has=new Set(S.payments.map(p=>p.member+'|'+p.month)),n=nowI()-(+today().slice(8)<CHARGE_DAY?1:0);
+  for(const m of S.members){if(!auto(m))continue;const e=endI(m),last=e==null?n:Math.min(e,n);
+    for(let i=mi(m.start||S.settings.startMonth);i<=last;i++){const month=im(i);if(!has.has(m.id+'|'+month))out.push({id:'x'+m.id+month,member:m.id,month,date:'',amount:m.monthly,source:'expected'})}}
+  return out}
+const all=()=>[...S.payments.filter(p=>p.source!=='missed'),...expected()];
+const unverified=()=>all().filter(p=>p.source==='expected'||p.source==='opening');
+function checkDue(){const base=S.settings.lastCheck?S.settings.lastCheck.slice(0,7):S.settings.startMonth;return nowI()-mi(base)>=6}
+function alerts(){const n=nowI(),out=[];for(const m of S.members){const e=endI(m);if(e==null)continue;if(n>e)out.push({m,e,text:'הוראת הקבע של '+m.name+' הסתיימה ('+mlabel(im(e))+')'});else if(e-n<=2)out.push({m,e,text:'הוראת הקבע של '+m.name+' מסתיימת ב-'+mlabel(im(e))})}return out}
+const emails=()=>Object.values(S.contacts).map(c=>c.email).filter(Boolean);
+async function copy(t){try{await navigator.clipboard.writeText(t);say('הועתק')}catch{say('ההעתקה נחסמה. סמנו את הטקסט והעתיקו ידנית.')}}
+
+function monthCard(cur,paid){
+  const active=S.members.filter(m=>paid.has(m.id)||(m.method!=='none'&&!(endI(m)!=null&&nowI()>endI(m))));
+  const yes=active.filter(m=>paid.has(m.id)),no=active.filter(m=>!paid.has(m.id));
+  const chips=(list,cls)=>h('div',{className:'chips'},list.length?list.map(m=>h('span',{className:'chip '+cls},m.name)):'—');
+  return card('חודש '+mlabel(cur),h('div',{},'רשום תשלום (כולל לפי צפי) מ-'+yes.length+' מתוך '+active.length),h('div',{className:'bar'},h('i',{style:'width:'+(active.length?yes.length/active.length*100:0)+'%'})),h('p',{},h('b',{},'✅ שילמו')),chips(yes,'ok'),h('p',{},h('b',{},'⏳ טרם נרשם')),chips(no,''));
+}
+function vHome(){
+  const inc=sum(all()),exp=sum(allExp()),cur=im(nowI());
+  const paid=new Set(all().filter(p=>p.month===cur).map(p=>p.member));
+  const al=alerts();
+  return [h('div',{className:'stats'},[['סה״כ הכנסות',inc],['סה״כ הוצאות',exp],['יתרה בקופה',inc-exp]].map(([t,v])=>card(null,h('div',{className:'mut'},t),h('div',{className:'big'},money(v))))),
+  card(null,h('div',{},'מתוך ההכנסות, '+money(sum(unverified()))+' רשומים לפי צפי וטרם אומתו מול הבנק.'),h('div',{className:'mut'},S.settings.lastCheck?'בדיקה אחרונה מול הבנק: '+dlabel(S.settings.lastCheck):'עדיין לא בוצעה בדיקה מול הבנק.'),checkDue()?h('div',{className:'alert'},'עברה חצי שנה: הגיע הזמן להעלות דף עו״ש ולהשוות.'):null),
+  S.rates.length?card('צפי שנתי',h('div',{},'הוצאות: '+money(yearly())+' · הכנסות: '+money(yearlyIncome()))):null,
+  upcoming().length?card('אירועים קרובים',h('div',{},'הוצאות צפויות: '+money(sum(upcoming()))),h('div',{},h('b',{},'יתרה צפויה אחריהן: '+money(inc-exp-sum(upcoming()))))):null,
+  card('התראות',al.length?al.map(a=>{const subject='קופה משפחתית: '+a.text,body='שלום,\n'+a.text+'.\nאפשר לחדש את ההוראה בבנק. תודה!';
+    return h('div',{className:'alert'},a.text,S.owner?h('div',{className:'row'},h('a',{className:'btn',href:'mailto:?bcc='+emails().map(encodeURIComponent).join(',')+'&subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)},'פתח מייל לכולם'),h('button',{onclick:()=>copy(emails().join(', '))},'העתק כתובות'),h('button',{onclick:()=>copy(subject+'\n\n'+body)},'העתק נוסח')):null)}):h('div',{className:'mut'},'אין הוראות קבע שמסתיימות בחודשיים הקרובים.')),
+  monthCard(cur,paid),
+  dl?h('button',{onclick:exportXlsx},'הורדת דוח אקסל'):null];
+}
+
+function vPay(){
+  const pays=all(),first=mi(S.settings.startMonth),last=Math.max(nowI(),...S.payments.map(p=>mi(p.month)),first);
+  const months=[];for(let i=first;i<=last;i++)months.push(im(i));
+  const rows=S.members.map(m=>h('tr',{},h('th',{},who(m)),months.map(mo=>{const ps=pays.filter(p=>p.member===m.id&&p.month===mo),t=sum(ps),i=mi(mo),e=endI(m),missed=S.payments.some(p=>p.member===m.id&&p.month===mo&&p.source==='missed'),exp_=ps.some(p=>p.source==='expected');
+    const cls=exp_?'exp':t>=m.monthly?'ok':t>0?'part':missed||(m.method!=='none'&&i<nowI()&&!(e!=null&&i>e))?'bad':'';
+    return h('td',{className:cls},h('button',{onclick:()=>{S.sel={m:m.id,mo};render()},'aria-label':m.name+' '+mlabel(mo)},t?String(t):'—'))}),h('td',{},money(sum(pays.filter(p=>p.member===m.id))))));
+  let detail=null;
+  if(S.sel){const{m,mo}=S.sel,ps=[...S.payments,...expected()].filter(p=>p.member===m&&p.month===mo),mm=S.members.find(x=>x.id===m);
+    const d=input('date',today()),a=input('number',mm?mm.monthly:70,{min:1});
+    detail=card(memberName(m)+' · '+mlabel(mo),ps.length?table(['תאריך העברה','סכום','מקור',''],ps.map(p=>h('tr',{},h('td',{},p.date?dlabel(p.date):'לא ידוע'),h('td',{},money(p.amount)),h('td',{},{bank:'אומת בעו״ש',opening:'יתרת פתיחה',manual:'ידני',expected:'לפי צפי',missed:'לא שולם'}[p.source]||''),h('td',{},!S.owner?null:p.source==='expected'?h('button',{onclick:()=>save(()=>col('payments').doc('miss-'+m+'-'+mo).set({member:m,month:mo,date:'',amount:0,source:'missed'}))},'סמן שלא שולם'):delBtn(()=>col('payments').doc(p.id).delete()))))):h('p',{},'לא נרשם תשלום.'),
+      S.owner?h('div',{className:'row'},field('תאריך העברה',d),field('סכום',a),h('button',{className:'main',onclick:()=>{if(!d.value||!(+a.value>0))return say('מלאו תאריך וסכום');save(async()=>{await col('payments').doc(newId()).set({member:m,month:mo,date:d.value,amount:+a.value,source:'manual'});for(const x of S.payments.filter(p=>p.member===m&&p.month===mo&&p.source==='missed'))await col('payments').doc(x.id).delete()})}},'הוסף תשלום')):null)}
+  return [card('תשלומים לפי חודש',h('div',{className:'mut'},'ירוק: שולם · כחול: לפי צפי · צהוב: חלקי · אדום: חסר. לחיצה על משבצת מציגה את הפרטים.'),table(['שם',...months.map(mlabel),'סה״כ'],rows)),detail];
+}
+
+function memberForm(m){
+  const isNew=!m;m=m||{id:newId(),name:'',monthly:70,method:'unknown',start:S.settings.startMonth,months:null,note:'',order:S.members.length+1};
+  const c=S.contacts[m.id]||{};
+  const f={name:input('text',m.name),monthly:input('number',m.monthly,{min:1}),method:select([['unknown','לא ידוע'],['so','הוראת קבע'],['unlimited','הוראת קבע ללא הגבלה'],['manual','העברה ידנית'],['none','טרם פתח הוראת קבע']],m.method),start:input('month',m.start),months:input('number',m.months,{min:1}),email:input('email',c.email,{dir:'ltr'}),aliases:input('text',(c.aliases||[]).join(', ')),note:input('text',m.note)};
+  return h('div',{},h('div',{className:'row'},field('שם',f.name),field('סכום חודשי',f.monthly),field('אופן תשלום',f.method),field('חודש התחלה',f.start),field('מספר חודשים',f.months),field('מייל',f.email),field('שם כפי שמופיע בבנק',f.aliases),field('הערה',f.note)),
+    h('div',{className:'row'},h('button',{className:'main',onclick:async()=>{if(!f.name.value.trim())return say('חסר שם');
+      const ok=await save(async()=>{await col('members').doc(m.id).set({name:f.name.value.trim(),monthly:+f.monthly.value||70,method:f.method.value,start:f.start.value,months:+f.months.value||null,note:f.note.value,order:m.order});await contacts().doc(m.id).set({email:f.email.value.trim(),aliases:f.aliases.value.split(',').map(x=>x.trim()).filter(Boolean)})});if(ok){S.edit=null;render()}}},'שמור'),
+      h('button',{onclick:()=>{S.edit=null;render()}},'ביטול'),isNew?null:delBtn(async()=>{if(S.payments.some(p=>p.member===m.id))throw{code:'יש לבן המשפחה תשלומים רשומים'};await col('members').doc(m.id).delete();S.edit=null})));
+}
+function vMembers(){
+  const rows=S.members.map(m=>{const e=endI(m);return h('tr',{},h('td',{},who(m)),h('td',{},money(m.monthly)),h('td',{},m.method==='so'?(m.months?m.months+' חודשים':'הוראת קבע, חסר משך'):m.method==='unlimited'?'ללא הגבלה':m.method==='manual'?'ידני':m.method==='none'?'טרם נפתחה':'לא ידוע'),h('td',{},e!=null?mlabel(im(e)):'—'),h('td',{},m.note||''),S.owner?h('td',{},(S.contacts[m.id]||{}).email||'חסר מייל'):null,S.owner?h('td',{},h('button',{onclick:()=>{S.edit=m.id;render()}},'עריכה')):null)});
+  const head=['שם','חודשי','אופן','סיום','הערה'];if(S.owner)head.push('מייל','');
+  const ed=S.edit&&S.owner?card(S.edit==='new'?'בן משפחה חדש':'עריכה',memberForm(S.members.find(m=>m.id===S.edit))):null;
+  return [ed,card('בני המשפחה',table(head,rows),S.owner?h('button',{onclick:()=>{S.edit='new';render()}},'הוסף בן משפחה'):null)];
+}
+
+const isDue=e=>!!e.date&&e.date<=today();
+const upcoming=()=>S.events.filter(e=>!isDue(e));
+const allExp=()=>[...S.expenses,...S.events.filter(isDue).map(e=>({id:e.id,date:e.date,amount:e.amount,reason:e.type==='הוצאה אחרת'?e.who:e.type+' · '+e.who,fromEvent:true}))];
+const yearly=()=>S.rates.reduce((t,r)=>t+r.amount*r.perYear,0);
+const yearlyIncome=()=>S.members.filter(auto).reduce((t,m)=>t+m.monthly*12,0);
+function ratesCard(){
+  const diff=yearlyIncome()-yearly();
+  return card('צפי הוצאות שנתי · '+money(yearly()),
+    table(['אירוע','סכום','פעמים בשנה','סה״כ בשנה'],S.rates.map(r=>h('tr',{},h('td',{},r.name),h('td',{},money(r.amount)),h('td',{},String(r.perYear)),h('td',{},money(r.amount*r.perYear))))),
+    h('p',{},'הכנסה שנתית צפויה: '+money(yearlyIncome())+' · ',h('b',{},(diff<0?'חסר בשנה: ':'נשאר בשנה: ')+money(Math.abs(diff)))));
+}
+function eventsCards(){
+  const first=S.rates[0]||{name:'',amount:''};
+  const type=select([...S.rates.map(r=>[r.name,r.name+' ('+r.amount+' ₪)']),['הוצאה אחרת','הוצאה אחרת (סכום חופשי)']],first.name||'הוצאה אחרת'),name=input('text',''),date=input('date','');
+  const amount=input('number',first.amount,{min:1});type.onchange=()=>amount.value=(S.rates.find(r=>r.name===type.value)||{}).amount;
+  const list=upcoming().sort((a,b)=>(a.date||'9').localeCompare(b.date||'9'));
+  return [card('אירועים קרובים · '+money(sum(upcoming())),
+    h('div',{className:'mut'},'אירוע עם תאריך ייחשב כהוצאה מעצמו כשהתאריך יגיע.'),
+
+    S.owner?h('div',{className:'row'},field('סוג אירוע',type),field('אצל מי / פירוט',name),field('תאריך (לא חובה)',date),field('סכום',amount),h('button',{className:'main',onclick:()=>{if(!name.value.trim()||!(+amount.value>0))return say('מלאו פירוט וסכום');save(()=>col('events').doc(newId()).set({type:type.value,who:name.value.trim(),date:date.value,amount:+amount.value}))}},'הוסף')):null,
+    list.length?table(['אירוע','אצל מי','תאריך משוער','סכום',''],list.map(x=>{const price=input('number',x.amount,{min:1,style:'width:90px','aria-label':'סכום בפועל '+x.who});return h('tr',{},h('td',{},x.type),h('td',{},x.who),h('td',{},x.date?dlabel(x.date):'—'),h('td',{},S.owner?price:money(x.amount)),h('td',{},S.owner?[h('button',{onclick:()=>(+price.value>0)&&save(async()=>{await col('expenses').doc('ev'+x.id).set({date:today(),amount:+price.value,reason:x.type==='הוצאה אחרת'?x.who:x.type+' · '+x.who});await col('events').doc(x.id).delete()})},'ניתן היום')  ,' ',delBtn(()=>col('events').doc(x.id).delete())]:null))})):h('div',{className:'mut'},'אין אירועים צפויים כרגע.'))];
+}
+function vExp(){
+  const list=allExp().sort((a,b)=>b.date.localeCompare(a.date));
+  const amountCell=x=>S.owner&&x.fromEvent?input('number',x.amount,{min:1,style:'width:90px','aria-label':'סכום '+x.reason,onchange:e=>+e.target.value>0&&save(()=>col('events').doc(x.id).update({amount:+e.target.value}))}):money(x.amount);
+  return [...eventsCards(),
+  card('הוצאות בפועל · '+money(sum(list)),list.length?table(['תאריך','סכום','סיבה',''],list.map(x=>h('tr',{},h('td',{},dlabel(x.date)),h('td',{},amountCell(x)),h('td',{},x.reason),h('td',{},S.owner?delBtn(()=>col(x.fromEvent?'events':'expenses').doc(x.id).delete()):null)))):h('div',{className:'mut'},'עדיין לא נרשמו הוצאות.')),
+  ratesCard()];
+}
+
+/* ---- bank import ---- */
+const norm=s=>String(s??'').replace(/["'״׳.\-_,()\/\\]/g,' ').replace(/\d+/g,' ').replace(/\s+/g,' ').trim();
+function hash(s){let a=5381,b=52711;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=(a*33^c)>>>0;b=(b*31+c)>>>0}return a.toString(36)+b.toString(36)}
+function toDate(v){if(typeof v==='number'&&v>20000&&v<80000){const d=XLSX.SSF.parse_date_code(v);return d.y+'-'+pad(d.m)+'-'+pad(d.d)}
+  const m=String(v??'').trim().match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})/);if(!m||+m[2]>12||+m[1]>31)return null;return(m[3].length===2?'20'+m[3]:m[3])+'-'+pad(+m[2])+'-'+pad(+m[1])}
+const toNum=v=>{if(typeof v==='number')return v;let s=String(v??'').replace(/[₪,\s‎‏]/g,'');if(s.endsWith('-'))s='-'+s.slice(0,-1);return parseFloat(s)||0};
+function parseRows(rows){
+  const hi=rows.findIndex(r=>r.some(c=>String(c).includes('תאריך'))&&r.some(c=>/זכות|סכום/.test(String(c))));
+  if(hi<0)return null;
+  const head=rows[hi].map(c=>String(c).trim()),find=re=>head.findIndex(c=>re.test(c));
+  const date=find(/תאריך/),combo=head.findIndex(c=>(c.includes('זכות')&&c.includes('חובה'))||(!c.includes('זכות')&&/^סכום/.test(c)));
+  const credit=find(/זכות/),debit=find(/חובה/);
+  const text=head.map((c,i)=>/תיאור|פרטים|פעולה|שם|הערה|אסמכתא|עבור|מוטב/.test(c)&&!/תאריך/.test(c)?i:-1).filter(i=>i>=0);
+  const seen={},out=[];
+  for(const r of rows.slice(hi+1)){const d=toDate(r[date]);if(!d)continue;let amt=0;
+    if(combo>=0)amt=toNum(r[combo]);else{const c=credit>=0?Math.abs(toNum(r[credit])):0,db_=debit>=0?Math.abs(toNum(r[debit])):0;amt=c||-db_}
+    if(!amt)continue;
+    const desc=text.map(i=>String(r[i]??'').trim()).filter(Boolean).join(' · ');
+    const base=d+'|'+amt+'|'+desc;seen[base]=(seen[base]||0)+1;
+    out.push({date:d,amount:amt,desc,key:hash(base+'|'+seen[base])})}
+  return out;
+}
+function match(desc){const t=' '+norm(desc)+' ';
+  const byAlias=S.members.filter(m=>((S.contacts[m.id]||{}).aliases||[]).some(a=>norm(a)&&t.includes(' '+norm(a)+' ')));
+  if(byAlias.length===1)return byAlias[0].id;
+  const byName=S.members.filter(m=>norm(m.name).split(' ').every(w=>t.includes(' '+w+' ')));
+  return byName.length===1?byName[0].id:''}
+async function readFile(file){
+  try{const wb=XLSX.read(await file.arrayBuffer(),{type:'array'});
+    let rows=null;for(const n of wb.SheetNames){rows=parseRows(XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:''}));if(rows&&rows.length)break}
+    if(!rows||!rows.length){S.imp=null;render();return say('לא זוהו תנועות בקובץ. ודאו שיש בו עמודות תאריך וזכות/חובה או סכום.')}
+    const used=new Set([...S.payments,...S.expenses].map(x=>x.key).filter(Boolean));
+    const ds=rows.map(r=>r.date).sort();S.range={from:ds[0],to:ds[ds.length-1]};S.skip=new Set();
+    S.imp=rows.map(r=>{const dup=used.has(r.key);const who=r.amount>0?match(r.desc):'';return{...r,dup,who,auto:who,asExp:false}});say('');render();
+  }catch(e){say('לא ניתן לקרוא את הקובץ: '+e.message)}
+}
+function compare(){
+  const{from,to}=S.range,out=[];if(!from||!to||from>to)return out;
+  const fresh=S.imp.filter(r=>!r.dup&&r.amount>0&&r.who),exp=expected();
+  for(let i=Math.max(mi(from.slice(0,7)),mi(S.settings.startMonth));i<=Math.min(mi(to.slice(0,7)),nowI());i++){
+    const month=im(i),end=month+'-'+pad(new Date(+month.slice(0,4),+month.slice(5),0).getDate()),full=from<=month+'-01'&&to>=end;
+    for(const m of S.members){
+      const here=S.payments.filter(p=>p.member===m.id&&p.month===month);
+      const bank=sum(here.filter(p=>p.source==='bank'))+sum(fresh.filter(r=>r.who===m.id&&r.date.slice(0,7)===month));
+      const system=sum(here.filter(p=>p.source!=='missed'))+sum(exp.filter(p=>p.member===m.id&&p.month===month));
+      const assumed=here.some(p=>p.source==='opening')||exp.some(p=>p.member===m.id&&p.month===month);
+      let status=null;
+      if(bank){status=bank<m.monthly?'part':!system?'extra':bank>m.monthly?'more':'ok'}
+      else if(assumed)status=full?'missing':'unsure';
+      if(status)out.push({m,month,bank,system,status,key:m.id+'|'+month});
+    }
+  }
+  return out;
+}
+const STATUS={ok:['תואם','ok'],extra:['בבנק ולא היה רשום','part'],more:['בבנק סכום גבוה מהחודשי','part'],part:['שולם חלקית','part'],missing:['חסר בבנק','bad'],unsure:['לא נמצא, החודש לא מכוסה במלואו','']};
+async function applyImport(){
+  const rows=S.imp.filter(r=>!r.dup&&(r.amount>0?r.who:r.asExp)),cmp=compare(),replaced=new Set(),learned={};
+  const missing=cmp.filter(c=>c.status==='missing'&&!S.skip.has(c.key));
+  const ok=await save(async()=>{
+    for(const r of rows){
+      if(r.amount>0){const month=r.date.slice(0,7);
+        for(const p of S.payments.filter(p=>p.member===r.who&&p.month===month&&(p.source==='opening'||p.source==='missed')&&!replaced.has(p.id))){replaced.add(p.id);await col('payments').doc(p.id).delete()}
+        await col('payments').doc('b'+r.key).set({member:r.who,month,date:r.date,amount:r.amount,source:'bank',key:r.key});
+        if(r.who!==r.auto&&norm(r.desc))(learned[r.who]=learned[r.who]||[]).push(norm(r.desc));
+      }else await col('expenses').doc('b'+r.key).set({date:r.date,amount:-r.amount,reason:r.desc||'מדף העו״ש',key:r.key});
+    }
+    for(const c of missing){
+      for(const p of S.payments.filter(p=>p.member===c.m.id&&p.month===c.month&&p.source==='opening'))await col('payments').doc(p.id).delete();
+      await col('payments').doc('miss-'+c.m.id+'-'+c.month).set({member:c.m.id,month:c.month,date:'',amount:0,source:'missed'});
+    }
+    for(const[id,list]of Object.entries(learned)){const c=S.contacts[id]||{};await contacts().doc(id).set({email:c.email||'',aliases:[...new Set([...(c.aliases||[]),...list])]})}
+    await col('settings').doc('general').set({lastCheck:today()});
+  });
+  if(ok){S.imp=null;render();say('הבדיקה נשמרה: '+rows.length+' תנועות נקלטו, '+missing.length+' חודשים סומנו כלא שולמו')}
+}
+function vImport(){
+  const file=h('input',{type:'file',accept:'.xlsx,.xls,.csv',onchange:e=>e.target.files[0]&&readFile(e.target.files[0])});
+  let prev=null,diff=null;
+  if(S.imp){const opts=[['','לא לשמור'],...S.members.map(m=>[m.id,m.name])];
+    prev=card('1. שיוך התנועות',table(['תאריך','תיאור','סכום','שיוך'],S.imp.map(r=>h('tr',{},h('td',{},dlabel(r.date)),h('td',{},r.desc),h('td',{},money(r.amount)),h('td',{},r.dup?'כבר נקלט':r.amount>0?select(opts,r.who,{onchange:e=>{r.who=e.target.value;e.target.blur();render()}}):h('label',{},h('input',{type:'checkbox',checked:r.asExp,onchange:e=>r.asExp=e.target.checked}),'הוצאה של הקופה'+(allExp().some(x=>!x.key&&x.amount===-r.amount)?' (יש כבר הוצאה רשומה בסכום זה)':'')))))));
+    const cmp=compare(),loose=S.imp.filter(r=>!r.dup&&r.amount>0&&!r.who).length;
+    const date=k=>input('date',S.range[k],{onchange:e=>{S.range[k]=e.target.value;e.target.blur();render()}});
+    const counts=Object.keys(STATUS).map(k=>[k,cmp.filter(c=>c.status===k).length]).filter(x=>x[1]);
+    diff=card('2. השוואה בין המערכת לבנק',h('div',{className:'row'},field('הדף מכסה מתאריך',date('from')),field('עד תאריך',date('to'))),
+      loose?h('div',{className:'alert'},'יש '+loose+' העברות נכנסות ללא שיוך. שייכו אותן קודם, אחרת ייתכן שיופיע ״חסר״ בטעות.'):null,
+      h('div',{className:'chips'},counts.map(([k,n])=>h('span',{className:'chip '+(k==='ok'?'ok':'')},STATUS[k][0]+': '+n))),
+      table(['שם','חודש','במערכת','בבנק','תוצאה','לסמן כלא שולם'],[...cmp].sort((a,b)=>(a.status==='ok')-(b.status==='ok')).map(c=>h('tr',{},h('td',{},c.m.name),h('td',{},mlabel(c.month)),h('td',{},money(c.system)),h('td',{},money(c.bank)),h('td',{className:STATUS[c.status][1]},STATUS[c.status][0]),h('td',{},c.status==='missing'?h('input',{type:'checkbox','aria-label':'לסמן כלא שולם',checked:!S.skip.has(c.key),onchange:e=>e.target.checked?S.skip.delete(c.key):S.skip.add(c.key)}):null)))),
+      h('div',{className:'row'},h('button',{className:'main',onclick:applyImport},'אשר ושמור'),h('button',{onclick:()=>{S.imp=null;render()}},'ביטול')))}
+  return [card('בדיקה מול דף עו״ש',h('p',{className:'mut'},'בחרו את קובץ האקסל מהבנק (למשל של חצי השנה האחרונה). שום דבר לא נשמר לפני אישור. הקובץ עצמו לא נשמר במערכת.'),file),prev,diff];
+}
+
+function script(){
+  const items=S.members.filter(m=>endI(m)!=null).map(m=>{const i=endI(m),y=Math.floor(i/12),mo=i%12+1;return{name:m.name,end:y+'-'+pad(mo)+'-'+pad(new Date(y,mo,0).getDate())}});
+  return `const ORDERS = ${JSON.stringify(items,null,1)};
+const RECIPIENTS = ${JSON.stringify(emails(),null,1)};
+
+function checkOrders() {
+  if (!RECIPIENTS.length) return;
+  const done = PropertiesService.getScriptProperties();
+  ORDERS.forEach(function (o) {
+    const key = 'sent_' + o.name + '_' + o.end;
+    if (new Date() < new Date(o.end + 'T00:00:00') || done.getProperty(key)) return;
+    MailApp.sendEmail({
+      to: Session.getEffectiveUser().getEmail(),
+      bcc: RECIPIENTS.join(','),
+      subject: 'קופה משפחתית: הוראת קבע מסתיימת',
+      body: 'שלום,\\nהוראת הקבע של ' + o.name + ' מסתיימת (' + o.end.split('-').reverse().join('/') + ').\\nתודה!'
+    });
+    done.setProperty(key, '1');
+  });
+}
+
+function install() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('checkOrders').timeBased().everyDays(1).atHour(9).create();
+}`;
+}
+function vMail(){
+  const code=script(),missing=S.members.filter(m=>!(S.contacts[m.id]||{}).email).length;
+  return [card('שליחת מייל אוטומטית',missing?h('div',{className:'alert'},'חסרה כתובת מייל ל-'+missing+' מבני המשפחה. מוסיפים בלשונית ״בני משפחה״.'):null,
+    h('ol',{},['נכנסים לכתובת script.google.com עם חשבון הגוגל שממנו יישלחו ההודעות, ובוחרים ״פרויקט חדש״.','מוחקים את מה שמופיע, מדביקים את הקוד שלמטה ושומרים.','בוחרים בתפריט הפונקציות את install, לוחצים ״הפעלה״ ומאשרים את ההרשאות.','אחרי כל שינוי בהוראות הקבע או בכתובות: מעתיקים ומדביקים שוב, ושומרים.'].map(x=>h('li',{},x))),
+    h('button',{className:'main',onclick:()=>copy(code)},'העתק קוד'),h('pre',{},code))];
+}
+
+async function exportXlsx(){
+  const wb=XLSX.utils.book_new(),add=(n,a)=>XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(a),n);
+  add('סיכום',[['הכנסות',sum(all())],['הוצאות',sum(allExp())],['יתרה',sum(all())-sum(allExp())]]);
+  add('תשלומים',[['שם','חודש','תאריך העברה','סכום','מקור'],...all().map(p=>[memberName(p.member),mlabel(p.month),p.date?dlabel(p.date):'',p.amount,{bank:'אומת',opening:'פתיחה',manual:'ידני',expected:'לפי צפי'}[p.source]])]);
+  add('צפי שנתי',[['אירוע','סכום','פעמים בשנה','סה״כ'],...S.rates.map(r=>[r.name,r.amount,r.perYear,r.amount*r.perYear])]);
+  add('אירועים קרובים',[['אירוע','אצל מי','תאריך משוער','סכום'],...upcoming().map(x=>[x.type,x.who,x.date?dlabel(x.date):'',x.amount])]);
+  add('הוצאות',[['תאריך','סכום','סיבה'],...allExp().map(x=>[dlabel(x.date),x.amount,x.reason])]);
+  wb.Workbook={Views:[{RTL:true}]};
+  try{await dl.save({filename:'kupa-'+today()+'.xlsx',data:new Blob([XLSX.write(wb,{type:'array',bookType:'xlsx'})])})}catch(e){say('ההורדה לא בוצעה')}
+}
+
+const TABS=[['home','ראשי',vHome],['pay','תשלומים',vPay],['members','בני משפחה',vMembers],['exp','הוצאות',vExp],['import','בדיקה מול הבנק',vImport,1],['mail','מייל אוטומטי',vMail,1]];
+function render(){
+  const tabs=TABS.filter(t=>!t[3]||S.owner);
+  $('nav').replaceChildren(...tabs.map(([id,t])=>h('button',{className:S.tab===id?'on':'',onclick:()=>{S.tab=id;say('');render()}},t)));
+  $('view').replaceChildren(...(tabs.find(t=>t[0]===S.tab)||tabs[0])[2]().flat().filter(Boolean));
+}
+let queued=false;
+function refresh(){const a=document.activeElement;
+  // do not wipe a form while the owner is typing in it
+  if(a&&/INPUT|SELECT/.test(a.tagName)&&a.type!=='file'){if(!queued){queued=true;a.addEventListener('blur',()=>{queued=false;setTimeout(refresh,200)},{once:true})}return}
+  render()}
+(async()=>{
+  const use=n=>window.claude?window.claude.use(n):Promise.resolve(null);
+  const[d,u]=await Promise.all([use('db'),use('user')]);
+  use('downloads').then(x=>{dl=x;if(db)refresh()});
+  if(!d){$('who').textContent='לא ניתן לטעון את הנתונים. יש להתחבר לחשבון Claude ולפתוח את הדף שוב.';return}
+  db=d;S.owner=(await u?.isOwner())??false;
+  $('who').textContent='נתונים נכון ל-17/12/2026 · לצפייה בלבד';
+  const fail=()=>say('שגיאה בטעינת הנתונים. רעננו את הדף.');
+  const list=s=>s.docs.map(x=>({id:x.id,...x.data()}));
+  col('members').onSnapshot(s=>{S.members=list(s).sort((a,b)=>a.order-b.order);refresh()},fail);
+  col('payments').onSnapshot(s=>{S.payments=list(s);refresh()},fail);
+  col('expenses').onSnapshot(s=>{S.expenses=list(s);refresh()},fail);
+  col('rates').onSnapshot(s=>{S.rates=list(s).sort((a,b)=>a.order-b.order);refresh()},fail);
+  col('events').onSnapshot(s=>{S.events=list(s);refresh()},fail);
+  col('settings').onSnapshot(x=>{Object.assign(S.settings,list(x).find(d=>d.id==='general')||{});delete S.settings.id;refresh()},fail);
+  if(S.owner)contacts().onSnapshot(s=>{S.contacts=Object.fromEntries(list(s).map(c=>[c.id,c]));refresh()},fail);
+  render();
+})();
+</script>
+</body>
+</html>
